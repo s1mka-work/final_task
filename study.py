@@ -67,20 +67,32 @@ while not game_winner:
 
     mark = 'X' if turn % 2 == 0 else 'O'
     print(f'Ход {mark}')
-    turn_row = int(input(f'В какую строку поставить {mark}? ')) - 1
-    turn_col = int(input(f'В какой столбик поставить {mark}? ')) - 1
 
-    if any([turn_row > 3,
-            turn_col > 3,
+    turn_row = input(f'В какую строку поставить {mark}? ')
+    if turn_row.isdigit():
+        turn_row = int(turn_row) - 1
+    else:
+        print('Ошибка! Введите число 1-3')
+        continue
+
+    turn_col = input(f'В какой столбик поставить {mark}? ')
+    if turn_col.isdigit():
+        turn_col = int(turn_col) - 1
+    else:
+        print('Ошибка! Введите число 1-3')
+        continue
+
+    if any([turn_row > 2,
+            turn_col > 2,
             ]):
-        print('Вввод некорректен, введите число 1-3')
+        print('Ошибка! Введите число 1-3')
         continue
 
     if board[turn_row][turn_col] == '-':
         board[turn_row][turn_col] = mark
     else:
-        print('Ошибка! Эта клетка занята! Начните игру заново')
-        exit()
+        print('Ошибка! Эта клетка занята!')
+        continue
 
     check_winner(check_row())
     check_winner(check_col())
