@@ -69,6 +69,13 @@ while not game_winner:
     print(f'Ход {mark}')
     turn_row = int(input(f'В какую строку поставить {mark}? ')) - 1
     turn_col = int(input(f'В какой столбик поставить {mark}? ')) - 1
+
+    if any([turn_row > 3,
+            turn_col > 3,
+            ]):
+        print('Вввод некорректен, введите число 1-3')
+        continue
+
     if board[turn_row][turn_col] == '-':
         board[turn_row][turn_col] = mark
     else:
